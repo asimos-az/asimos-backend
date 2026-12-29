@@ -25,8 +25,8 @@ Açıq:
 
 | | |
 |---|---|
-| `GET /v1/jobs` | `q, category, mode, district, minSalary, lat, lng, limit, offset`. `lat` və `lng` verilsə, məsafəyə görə sıralanır |
-| `GET /v1/jobs/:slug` | Vakansiya |
+| `GET /v1/jobs` | `q, category, mode, district, minSalary, slugs, lat, lng, limit, offset`. `lat` və `lng` verilsə, məsafəyə görə sıralanır |
+| `GET /v1/jobs/:slug` | Vakansiya. `?view=1` baxış sayını artırır |
 | `POST /v1/jobs/:slug/applications` | `multipart/form-data`: `name, surname, email, phone, letter, consent, cv` |
 | `POST /v1/search` | `{ message, history }` → `results`, `empty` və ya `ask` |
 | `GET /v1/categories`, `/v1/companies`, `/v1/companies/:slug` | |

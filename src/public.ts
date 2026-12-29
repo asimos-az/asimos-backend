@@ -33,6 +33,8 @@ const listQuery = z.object({
   minSalary: num(0, 1_000_000).optional(),
   lat: num(-90, 90).optional(),
   lng: num(-180, 180).optional(),
+  /** Vergüllə ayrılmış elan ünvanları (saxlanılanlar üçün). */
+  slugs: z.string().max(8000).transform((v) => v.split(",").filter((x) => /^[a-z0-9-]{1,80}$/.test(x)).slice(0, 100)).optional(),
   limit: num(1, 100).default(30),
   offset: num(0, 10_000).default(0),
 });
@@ -54,6 +56,7 @@ export function publicRoutes({ anon, admin }: Deps) {
     if (f.mode) q = q.eq("mode", f.mode);
     if (f.district) q = q.eq("district", f.district);
     if (f.minSalary) q = q.gte("salary_min", f.minSalary);
+    if (f.slugs) q = q.in("slug", f.slugs);
     q = q.order("published_at", { ascending: false }).order("id");
     const res = await (from ? q.limit(NEAR_MAX) : q.range(f.offset, f.offset + f.limit - 1));
     // 416: offset siyahının sonundan kənardadır.
@@ -66,7 +69,7 @@ export function publicRoutes({ anon, admin }: Deps) {
   r.get("/jobs/:slug", async (c) => {
     const row = (must(await active().eq("slug", c.req.param("slug")).limit(1)) as unknown as Row[])[0];
     if (!row) throw notFound("Vakansiya");
-    if (admin) admin.rpc("record_job_view", { p_job: row.id }).then(({ error }) => error && console.error("Baxış sayılmadı", error.message));
+    if (admin && c.req.query("view")) admin.rpc("record_job_view", { p_job: row.id }).then(({ error }) => error && console.error("Baxış sayılmadı", error.message));
     return c.json(publicJob(row));
   });
 
