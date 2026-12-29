@@ -12,7 +12,7 @@ const CATEGORY_WORDS: [RegExp, (typeof CATEGORIES)[number]][] = [
   [/marketinq|smm|reklam/, "Marketinq"],
 ];
 /** Elanın başlığında axtarılan peşə sözləri. */
-const ROLE = /frontend|front-end|backend|react|developer|dizayner|designer|ui\/ux|satış|satıcı|kassir|operator|analitik|mühasib|menecer|kuryer|sürücü|mütəxəssis|smm/g;
+const ROLE = /frontend|front-end|backend|react|developer|dizayner|designer|ui\/ux|satış|satıcı|kassir|operator|analitik|mühasib|menecer|kuryer|sürücü|mütəxəssis|smm|proqramçı|tester|ofisiant|barista|barmen|aşpaz|qabyuyan|həkim|tibb bacısı|əczaçı|müəllim|tərbiyəçi|dayə|mühəndis|memar|elektrik|santexnik|qaynaqçı|çilingər|fəhlə|usta|anbardar|mühafizəçi|təmizlikçi|xadimə|bərbər|kosmetoloq|dərzi|hüquqşünas|vəkil|tərcüməçi|katib|administrator|resepşn|jurnalist|fotoqraf|köməkçi|direktor/g;
 
 /** Azad mətni filtrə çevirir. Qaydalar sabitdir, xarici AI xidmətinə heç nə göndərilmir. */
 export function readMessage(message: string): Filters {

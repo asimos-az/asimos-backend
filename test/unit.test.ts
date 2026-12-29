@@ -17,6 +17,9 @@ describe("axtarış mətni", () => {
     expect(readMessage("İT və texnologiya sahəsində iş axtarıram").category).toBe("İT və texnologiya");
     expect(isVague(readMessage("Mənə iş tap"))).toBe(true);
   });
+  it("rayonla birlikdə peşəni də oxuyur", () => {
+    expect(readMessage("Nəsimidə ofisiant işi")).toMatchObject({ district: "Nəsimi", words: ["ofisiant"] });
+  });
   it("təcrübə ilini maaş saymır", () => expect(readMessage("3 il təcrübəm var").minSalary).toBeUndefined());
 });
 
